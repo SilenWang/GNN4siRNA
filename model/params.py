@@ -17,7 +17,7 @@ sirna_efficacy_file = "../data/processed/dataset_1/sirna_mrna_efficacy.csv"
 
 # specify the minibatch size and the number of epochs for training the GNN model
 batch_size = 60
-epochs = 10
+epochs = 200
 
 # two hidden layers HinSAGE sizes
 hinsage_layer_sizes = [32, 16]
