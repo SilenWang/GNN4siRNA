@@ -32,6 +32,7 @@ import scipy.sparse.linalg
 from stellargraph.mapper import HinSAGENodeGenerator
 from stellargraph.layer import HinSAGE
 from tensorflow.keras import layers, Model, optimizers
+from tensorflow.keras.callbacks import EarlyStopping
 
 
 # Specify the minibatch size and the number of epochs for training the model
@@ -164,9 +165,13 @@ for repeat in range(1):
         test_gen = generator.flow(test_interaction.index, test_interaction)
 
 
+        early_stop = EarlyStopping(monitor="val_loss", patience=10, restore_best_weights=True)
         history = model.fit(
-            train_gen, epochs=epochs, validation_data=test_gen, verbose=2, shuffle=False
+            train_gen, epochs=epochs, validation_data=test_gen, verbose=2, shuffle=False,
+            callbacks=[early_stop]
             )
+        best_epoch = early_stop.stopped_epoch - early_stop.patience if early_stop.stopped_epoch > 0 else epochs
+        print(f"    Best epoch: {best_epoch}, val_loss: {early_stop.best:.4f}")
 
 
 # Plot the training history, epochs Vs loss
