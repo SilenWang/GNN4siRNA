@@ -5,7 +5,10 @@ platforms = ["linux-64", "osx-arm64"]
 version = "0.1.2"
 
 [tasks]
-train-gnn = { cmd = "python model/GNN4siRNA.py", cwd = "../model" }
+train-gnn = { cmd = "python GNN4siRNA.py", cwd = "../model" }
+train = { cmd = "python train.py", cwd = "../model" }
+predict = { cmd = "python predict.py", cwd = "../model" }
+evaluate = { cmd = "python evaluate.py", cwd = "../model" }
 
 [dependencies]
 python = "3.11.*"
