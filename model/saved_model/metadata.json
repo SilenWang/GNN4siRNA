@@ -1,0 +1,19 @@
+{
+  "hinsage_layer_sizes": [
+    32,
+    16
+  ],
+  "hop_samples": [
+    8,
+    4
+  ],
+  "dropout": 0.15,
+  "batch_size": 60,
+  "sirna_kmer_file": "../data/processed/dataset_2/sirna_kmers.txt",
+  "mrna_kmer_file": "../data/processed/dataset_2/target_kmers.txt",
+  "thermo_file": "../data/processed/dataset_2/sirna_target_thermo.csv",
+  "efficacy_file": "../data/processed/dataset_2/sirna_mrna_efficacy.csv",
+  "sirna_feature_dim": 64,
+  "mrna_feature_dim": 256,
+  "thermo_feature_dim": 22
+}
